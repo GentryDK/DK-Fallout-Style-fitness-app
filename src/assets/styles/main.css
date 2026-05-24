@@ -1,0 +1,90 @@
+html,
+body,
+#app {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+html {
+  background: #000302;
+}
+
+body {
+  font-family: "PipFont", "Noto Sans SC", sans-serif;
+  background: #000302;
+  overflow: hidden;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Reusable Pip-Boy style shader wrapper for media elements */
+.pipboy-shader {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #16452d;
+  box-shadow: 0 0 8px rgba(0, 255, 156, 0.25), 0 0 12px rgba(0, 255, 156, 0.18) inset;
+}
+
+.pipboy-shader__media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  /* multiply makes light/white areas blend away like "正片叠底" */
+  mix-blend-mode: multiply;
+  opacity: 0.86;
+  filter: grayscale(1) contrast(0.95) brightness(0.68) sepia(0.85) hue-rotate(62deg) saturate(2.8) blur(0.8px);
+}
+
+.pipboy-shader::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    linear-gradient(rgba(125, 145, 132, 0.22), rgba(125, 145, 132, 0.22)),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(132, 155, 141, 0.15) 0px,
+      rgba(132, 155, 141, 0.15) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  mix-blend-mode: soft-light;
+}
+
+.pipboy-shader::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(140, 160, 148, 0.18), transparent 70%),
+    linear-gradient(to bottom, transparent, rgba(112, 132, 120, 0.15), transparent);
+  animation: pipboyScan 4.2s linear infinite;
+}
+
+@keyframes pipboyScan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
