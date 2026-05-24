@@ -2,6 +2,22 @@
 
 A mobile fitness and daily productivity app built with Vue 3 and Capacitor. The app uses a Pip-Boy inspired visual style and combines daily status tracking, todo notes, running records, pedometer support, GPS distance tracking, focus timers, sleep timers, and bilingual UI support. It can be packaged and run as an Android app.
 
+## Preview
+
+### App Icon
+
+<p align="center">
+  <img src="src/assets/md/icon.jpg" alt="Fitness App icon" width="160" />
+</p>
+
+### Screenshots
+
+<p align="center">
+  <img src="src/assets/md/1.jpg" alt="App screenshot 1" width="260" />
+  <img src="src/assets/md/3.jpg" alt="App screenshot 2" width="260" />
+  <img src="src/assets/md/2.jpg" alt="App screenshot 3" width="260" />
+</p>
+
 ## Features
 
 ### Daily Status
